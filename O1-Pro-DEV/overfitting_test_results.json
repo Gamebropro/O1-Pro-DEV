@@ -1,0 +1,228 @@
+[
+  {
+    "name": "1. Mamba-3 Core Overfit",
+    "status": "PASS",
+    "detail": "initial_loss=4.6320, final_loss=0.0505, min_loss=0.0505",
+    "metrics": {
+      "initial_loss": 4.632,
+      "final_loss": 0.0505,
+      "min_loss": 0.0505,
+      "loss_decreased": true,
+      "near_zero": true,
+      "loss_curve_sample": [
+        4.632,
+        3.471,
+        2.604,
+        1.9917,
+        1.4411,
+        0.8793,
+        0.492,
+        0.2397,
+        0.125,
+        0.0746
+      ],
+      "elapsed_sec": 12.606
+    }
+  },
+  {
+    "name": "2. Block AttnRes Depth Retrieval",
+    "status": "FAIL",
+    "detail": "Exception: 'KimiAttentionResiduals' object has no attribute '_phase1_torch'",
+    "metrics": {
+      "elapsed_sec": 0.002,
+      "traceback": "Traceback (most recent call last):\n  File \"c:\\Users\\jayas\\OneDrive\\Desktop\\MEmoV3-3DSR-Pro\\O1-Pro-DEV\\run_overfitting_tests.py\", line 55, in run_test\n    status, detail, metrics = fn()\n                              ^^^^\n  File \"c:\\Users\\jayas\\OneDrive\\Desktop\\MEmoV3-3DSR-Pro\\O1-Pro-DEV\\run_overfitting_tests.py\", line 165, in test_attnres_kimi\n    o1, lse, l_den = attnres._phase1_torch(pq, K_all[b], V_all[b])\n                     ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\PYTHON\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1968, in __getattr__\n    raise AttributeError(\nAttributeError: 'KimiAttentionResiduals' object has no attribute '_phase1_torch'\n"
+    }
+  },
+  {
+    "name": "3. Complex RoPE Phase Preservation",
+    "status": "PASS",
+    "detail": "q_mag_preserved=True, k_mag_preserved=True, rotations_differ=True, pos0_identity=True, shape_correct=True",
+    "metrics": {
+      "q_mag_diff_max": 1e-06,
+      "k_mag_diff_max": 1e-06,
+      "pos_diff_norm": 9.776166,
+      "pos0_identity_max_diff": 0.0,
+      "output_shape": [
+        2,
+        4,
+        1,
+        64
+      ],
+      "elapsed_sec": 0.001
+    }
+  },
+  {
+    "name": "4. MIMO Kernel Correctness",
+    "status": "PASS",
+    "detail": "avg_cosine_sim=0.1475, diverse=True, shape_correct=True, nonzero=True",
+    "metrics": {
+      "avg_cosine_sim": 0.147459,
+      "max_cosine_sim": 0.169882,
+      "all_pairwise_sims": [
+        0.1261,
+        0.1699,
+        0.1667,
+        0.1593,
+        0.1346,
+        0.1282
+      ],
+      "merged_shape": [
+        2,
+        8,
+        64
+      ],
+      "merged_nonzero": true,
+      "elapsed_sec": 0.004
+    }
+  },
+  {
+    "name": "5. Hybrid Attention Interleave",
+    "status": "PASS",
+    "detail": "ssm_nonzero=True, gate_nonzero=True, full_nonzero=True, shape_correct=True, output_differs=True, residual_norm=0.004525",
+    "metrics": {
+      "ssm_nonzero": true,
+      "gate_nonzero": true,
+      "full_output_shape": [
+        2,
+        16,
+        64
+      ],
+      "output_differs_from_input": true,
+      "residual_norm": 0.004525,
+      "input_norm": 44.184032,
+      "output_norm": 44.184063,
+      "elapsed_sec": 0.009
+    }
+  },
+  {
+    "name": "6. MoE Routing",
+    "status": "PASS",
+    "detail": "shape_correct=True, top2_shape=True, weights_sum_to_one=True, unique_experts=4, lb_loss=1.3969",
+    "metrics": {
+      "output_shape": [
+        4,
+        8,
+        64
+      ],
+      "routing_indices_shape": [
+        32,
+        2
+      ],
+      "routing_weights_sum_close_to_one": true,
+      "unique_experts_selected": 4,
+      "load_balance_loss": 1.3969,
+      "lb_loss_finite": true,
+      "elapsed_sec": 0.005
+    }
+  },
+  {
+    "name": "7. Hierarchical Cache Memory",
+    "status": "PASS",
+    "detail": "lru_works=True(evictions=3), promotion=True, eviction=True, compression=True(recon_error=0.6809), budget_enforced=True",
+    "metrics": {
+      "lru_evictions": 3,
+      "lru_max_size": 5,
+      "lru_final_size": 5,
+      "promotion_survives": true,
+      "unpromoted_evicted": true,
+      "compression_works": true,
+      "svd_reconstruction_relative_error": 0.680933,
+      "budget_enforced": true,
+      "global_evictions": 16,
+      "elapsed_sec": 0.002
+    }
+  },
+  {
+    "name": "8. Deep-Think State Persistence",
+    "status": "PASS",
+    "detail": "shape_correct=True, has_intermediates=True, convergence_ratio=0.0000, conf_in_range=True, conf_mean=0.4994, early_stop_possible=True",
+    "metrics": {
+      "output_shape": [
+        2,
+        8,
+        64
+      ],
+      "n_intermediate_steps": 5,
+      "step_diffs": [
+        1e-06,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "convergence_ratio": 0.0,
+      "final_confidence_mean": 0.49939,
+      "confidence_in_range": "tensor(True)",
+      "early_stop_steps": 1,
+      "elapsed_sec": 0.007
+    }
+  },
+  {
+    "name": "9. Hardware Compatibility (CPU/fp32)",
+    "status": "PASS",
+    "detail": "shape_correct=True, logits_finite=True, dtype_ok=True, n_params=464,280, init_time=0.032s, forward_time=0.009s",
+    "metrics": {
+      "logits_shape": [
+        2,
+        16,
+        100
+      ],
+      "logits_finite": true,
+      "all_fp32": true,
+      "n_params": 464280,
+      "init_time_sec": 0.032,
+      "forward_time_sec": 0.009,
+      "device": "cpu",
+      "elapsed_sec": 0.043
+    }
+  },
+  {
+    "name": "10. Gradient Flow Uniformity",
+    "status": "FAIL",
+    "detail": "no_nan=True, no_inf=True, unexpected_zero_grads=8, exploding=0, sr_scale_clipped=True, grad_range=[0.00e+00, 2.07e+00], mean=2.90e-02, known_zero_params=8, majority_nonzero=True",
+    "metrics": {
+      "total_params_with_grad": 134,
+      "no_nan_gradients": true,
+      "no_inf_gradients": true,
+      "min_grad_norm": "0.00e+00",
+      "max_grad_norm": "2.07e+00",
+      "mean_grad_norm": "2.90e-02",
+      "sr_scale_grads": [
+        [
+          "layers.0.sr_scale",
+          5e-08
+        ],
+        [
+          "layers.1.sr_scale",
+          0.0
+        ]
+      ],
+      "sr_scale_clipped": true,
+      "truly_zero_params_count": 8,
+      "truly_zero_params": [
+        "layers.0.rbf.rbf_centers",
+        "layers.0.rbf.rbf_weights",
+        "layers.0.rbf.output_proj.weight",
+        "layers.1.srs.route_logits",
+        "layers.1.srs.q_proj.weight",
+        "layers.1.rbf.rbf_centers",
+        "layers.1.rbf.rbf_weights",
+        "layers.1.rbf.output_proj.weight"
+      ],
+      "unexpected_zero_grad_params": [
+        "layers.0.rbf.rbf_centers",
+        "layers.0.rbf.rbf_weights",
+        "layers.0.rbf.output_proj.weight",
+        "layers.1.srs.route_logits",
+        "layers.1.srs.q_proj.weight",
+        "layers.1.rbf.rbf_centers",
+        "layers.1.rbf.rbf_weights",
+        "layers.1.rbf.output_proj.weight"
+      ],
+      "exploding_params_count": 0,
+      "exploding_params_sample": [],
+      "nan_params_count": 0,
+      "inf_params_count": 0,
+      "elapsed_sec": 0.066
+    }
+  }
+]

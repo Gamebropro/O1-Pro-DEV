@@ -1,0 +1,65 @@
+[project]
+name = "o1_pro-3dsr-pro"
+version = "3.0.0"
+description = "O1-Pro-DEV: Mamba3 + Block AttnRes + MoE + Fused Triton Kernels"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = {text = "Apache-2.0"}
+
+dependencies = [
+    "torch==2.10.0",
+    "transformers>=5.8.0",
+    "tokenizers>=0.25.0",
+    "webdataset>=0.2.111",
+    "safetensors>=0.5.3",
+    "accelerate>=1.6.0",
+    "numpy>=2.2.0",
+    "scipy>=1.15.0",
+    "einops>=0.8.1",
+    "pyyaml>=6.0.2",
+    "tqdm>=4.67.0",
+    "Pillow>=11.2.0",
+    "rich>=13.9.0",
+]
+
+[project.optional-dependencies]
+train = [
+    "bitsandbytes>=0.49.0",
+    "peft>=0.18.0",
+    "datasets>=4.8.0",
+    "matplotlib>=3.10.0",
+    "seaborn>=0.13.2",
+    "plotly>=6.1.0",
+    "kaleido>=0.4.1",
+    "reportlab>=4.4.0",
+]
+inference = [
+    "onnxruntime>=1.21.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.9.0",
+    "psutil>=6.1.0",
+]
+
+# ── Future Extension Points ──
+# tts = ["bark>=...", "tortoise-tts>=..."]
+# video = ["diffusers>=...", "opencv-python>=..."]
+# music = ["audiocraft>=...", "torchaudio>=..."]
+
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["model", "kernels"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["test_results"]

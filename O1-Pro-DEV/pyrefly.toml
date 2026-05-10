@@ -1,0 +1,11 @@
+[python]
+interpreter = "C:/PYTHON/python.exe"
+project_root = "."
+search_path = [
+    "C:/PYTHON/Lib/site-packages",
+    ".",
+]
+
+[check]
+# Triton is CUDA-only; not installable on Windows CPU. Suppress false positives.
+ignore_missing_imports = ["triton", "triton.*"]

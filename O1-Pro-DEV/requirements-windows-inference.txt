@@ -1,0 +1,30 @@
+# Windows inference profile for GTX 1650 SUPER.
+# Install PyTorch from the CUDA 12.8 index before installing this file:
+# uv pip install torch==2.10.0 torchvision==0.25.0 torchaudio==2.10.0 --index-url https://download.pytorch.org/whl/cu128
+
+torch==2.10.0
+torchvision==0.25.0
+torchaudio==2.10.0
+triton-windows==3.7.*
+transformers>=5.8.0
+tokenizers>=0.25.0
+datasets>=4.8.0
+webdataset>=0.2.111
+safetensors>=0.5.3
+accelerate>=1.6.0
+bitsandbytes>=0.49.0
+peft>=0.18.0
+numpy>=2.2.0
+scipy>=1.15.0
+einops>=0.8.1
+pyyaml>=6.0.2
+tqdm>=4.67.0
+Pillow>=11.2.0
+psutil>=6.1.0
+rich>=13.9.0
+matplotlib>=3.10.0
+seaborn>=0.13.2
+plotly>=6.1.0
+kaleido>=0.4.1
+reportlab>=4.4.0
+onnxruntime>=1.21.0

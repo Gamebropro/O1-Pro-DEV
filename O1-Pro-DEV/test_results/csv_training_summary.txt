@@ -1,0 +1,9 @@
+O1-Pro-DEV CSV Training Test Results
+=========================================
+Status       : SUCCESS
+Samples used : 100
+Final Loss   : 4.4253
+Average Loss : 5.1974
+Time Taken   : 632.49 seconds
+Peak VRAM    : 278.88 MB
+=========================================

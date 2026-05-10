@@ -1,0 +1,19 @@
+{
+  "pythonPath": "C:/PYTHON/python.exe",
+  "pythonVersion": "3.12",
+  "venvPath": ".",
+  "venv": ".venv",
+  "extraPaths": [
+    "C:/PYTHON/Lib/site-packages",
+    "."
+  ],
+  "typeCheckingMode": "off",
+  "reportMissingModuleSource": "none",
+  "reportMissingImports": "none",
+  "reportMissingTypeStubs": "none",
+  "stubPath": ".venv/Lib/site-packages",
+  "exclude": [
+    "**/__pycache__",
+    ".venv"
+  ]
+}

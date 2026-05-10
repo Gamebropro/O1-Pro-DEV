@@ -1,0 +1,4 @@
+# O1-Pro-DEV 2026 exact core profile
+# Use requirements-windows-inference.txt on Windows and requirements-colab-kaggle.txt on Linux CUDA.
+
+-r requirements-windows-inference.txt

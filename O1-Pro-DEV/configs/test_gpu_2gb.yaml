@@ -1,0 +1,31 @@
+# Small config for testing under 2GB VRAM
+d_model: 128
+n_layer: 4
+d_state: 16
+d_conv: 3
+expand: 2
+use_attnres: true
+block_size: 2
+use_ledger: true
+ledger_heads: 4
+mimo_rank: 2
+use_gradient_checkpointing: true
+use_moe: true
+n_experts: 4
+n_active_experts: 2
+use_complex_rope: true
+context_window: 1024
+use_deep_think: true
+deep_think_steps: 2
+dropout: 0.1
+
+batch_size: 1
+gradient_accumulation: 2
+lr: 3.0e-4
+warmup_steps: 10
+max_steps: 50
+mixed_precision: bf16
+weight_decay: 0.05
+max_grad_norm: 1.0
+save_every: 20
+eval_every: 10
